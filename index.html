@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08070e">
+<title>Victor Noctyx AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #21152f, #08070e 70%);
+  color: #eee8ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+h1 {
+  letter-spacing: 5px;
+  font-size: 24px;
+  color: #d7b6ff;
+  text-shadow: 0 0 15px #8d43ce;
+}
+
+.subtitle {
+  color: #a99ab9;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.orb {
+  width: 210px;
+  height: 210px;
+  margin: 55px auto 35px;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,
+    #fff4c2 0%,
+    #e8b94f 15%,
+    #9c5dba 35%,
+    #26133e 62%,
+    transparent 72%);
+  box-shadow:
+    0 0 25px #e6b74e,
+    0 0 65px #8441b6,
+    0 0 110px #411c68;
+  animation: pulse 4s infinite ease-in-out;
+}
+
+.orb::before,
+.orb::after {
+  content: "";
+  position: absolute;
+  border: 2px solid #c99aff;
+  border-radius: 50%;
+  inset: -18px;
+  box-shadow: 0 0 18px #9b54d5;
+  animation: rotate 12s linear infinite;
+}
+
+.orb::after {
+  inset: -34px;
+  border-color: #d5ad53;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: rotate 8s linear infinite reverse;
+}
+
+.core {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: radial-gradient(circle, white, #ffdb82 35%, #b66a26);
+  box-shadow: 0 0 35px #ffd36d;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.07); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.status {
+  color: #d8b7ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin: 15px;
+}
+
+button {
+  background: linear-gradient(120deg, #7140a2, #b78b42);
+  color: white;
+  border: 1px solid #d5b66e;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+button:active { transform: scale(.96); }
+
+.footer {
+  position: fixed;
+  bottom: 20px;
+  color: #786c88;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>VICTOR NOCTYX</h1>
+<div class="subtitle">PERSONAL AI SYSTEM</div>
+
+<div class="orb">
+  <div class="core"></div>
+</div>
+
+<div class="status" id="status">
+  SYSTEM STANDBY
+</div>
+
+<button onclick="activate()">
+  ACTIVATE
+</button>
+
+<div class="footer">
+  ORIGIN OF ORIGINS · NOCTYX CORE
+</div>
+
+<script>
+let active = false;
+
+function activate() {
+  active = !active;
+
+  document.getElementById("status").textContent =
+    active ? "SYSTEM ACTIVE" : "SYSTEM STANDBY";
+}
+</script>
+
+</body>
+</html>
